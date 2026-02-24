@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    int ch;
+    int characters = 0, words = 0, lines = 0, spaces = 0;
+    int frequency[26] = {0};
+
+    fp = fopen("my_txt.pages", "r");
+
+    if (fp == NULL)
+    {
+        printf("File opening error");
+        return 1;
+    }
+
+    while ((ch = fgetc(fp)) != EOF)
+    {
+        characters++;
+
+        if (ch == ' ')
+            spaces++;
+
+        if (ch == '\n')
+            lines++;
+
+        if (ch >= 'A' && ch <= 'Z')
+            frequency[ch - 65]++;
+
+        if (ch >= 'a' && ch <= 'z')
+            frequency[ch - 97]++;
+    }
+
+    words = spaces + lines + 1;
+
+    printf("Characters = %d\n", characters);
+    printf("Lines = %d\n", lines);
+    printf("Words = %d\n", words);
+
+    printf("Frequency of Alphabets:\n");
+
+    for (int i = 0; i < 26; i++)
+    {
+        printf("%c : %d\n", 'A' + i, frequency[i]);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
